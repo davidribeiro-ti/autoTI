@@ -1,0 +1,534 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+:root {
+  --brand-primary: #4EA427;
+  --brand-dark: #348315;
+  --brand-soft: #D8E987;
+  --brand-border: #D7E0D1;
+  --brand-soft-text: #27690E;
+  --bg-panel: #FFFFFF;
+  --bg-surface: #F6F8F5;
+  --bg-shell: #111910;
+  --border-subtle: #E5ECE1;
+  --text-ink: #111910;
+  --text-body: #2E3B2A;
+  --text-muted: #5B6B56;
+  --canvas-dots: #C8D4C0;
+  --font-ui: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --shadow-xs: 0 1px 2px rgba(17, 25, 16, 0.04);
+  --shadow-sm: 0 1px 3px rgba(17, 25, 16, 0.06), 0 1px 2px rgba(17, 25, 16, 0.04);
+  --shadow-md: 0 8px 24px -6px rgba(17, 25, 16, 0.12), 0 2px 6px -1px rgba(17, 25, 16, 0.06);
+  --rad-md: 0.375rem;
+  --rad-lg: 0.5rem;
+  --rad-xl: 0.5rem;
+  --rad-2xl: 0.625rem;
+}
+
+:root[data-theme="dark"] {
+  --bg-panel: #131A15;
+  --bg-surface: #0D120F;
+  --bg-shell: #080B09;
+  --border-subtle: #1F2A22;
+  --brand-border: #28362B;
+  --brand-soft-text: #F1F5F2;
+  --text-ink: #F2F6F1;
+  --text-body: #CDD8CC;
+  --text-muted: #849685;
+  --canvas-dots: #253328;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 4px 14px -2px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 16px 36px -6px rgba(0, 0, 0, 0.6);
+}
+
+/* Background Surface Tone Variants */
+:root[data-bg-tone="neutral"] {
+  --bg-surface: #F8FAFC;
+  --border-subtle: #E2E8F0;
+}
+:root[data-bg-tone="warm"] {
+  --bg-surface: #FAF7F2;
+  --border-subtle: #EAE2D3;
+}
+:root[data-bg-tone="slate"] {
+  --bg-surface: #F1F5F9;
+  --border-subtle: #CBD5E1;
+}
+:root[data-theme="dark"][data-bg-tone="neutral"] {
+  --bg-panel: #111622;
+  --bg-surface: #0A0E17;
+  --border-subtle: #1E293B;
+}
+:root[data-theme="dark"][data-bg-tone="warm"] {
+  --bg-panel: #1A1816;
+  --bg-surface: #12100E;
+  --border-subtle: #2D2925;
+}
+:root[data-theme="dark"][data-bg-tone="slate"] {
+  --bg-panel: #1E293B;
+  --bg-surface: #0F172A;
+  --border-subtle: #334155;
+}
+
+/* Dynamic Border Radius Design Modes */
+:root[data-radius="sharp"] {
+  --rad-md: 2px;
+  --rad-lg: 3px;
+  --rad-xl: 4px;
+  --rad-2xl: 5px;
+}
+:root[data-radius="soft"] {
+  --rad-md: 5px;
+  --rad-lg: 6px;
+  --rad-xl: 9px;
+  --rad-2xl: 12px;
+}
+:root[data-radius="rounded"] {
+  --rad-md: 6px;
+  --rad-lg: 8px;
+  --rad-xl: 12px;
+  --rad-2xl: 16px;
+}
+:root[data-radius="pill"] {
+  --rad-md: 10px;
+  --rad-lg: 14px;
+  --rad-xl: 18px;
+  --rad-2xl: 24px;
+}
+
+:root[data-radius] .rounded-md {
+  border-radius: var(--rad-md) !important;
+}
+:root[data-radius] .rounded-lg {
+  border-radius: var(--rad-lg) !important;
+}
+:root[data-radius] .rounded-xl {
+  border-radius: var(--rad-xl) !important;
+}
+:root[data-radius] .rounded-2xl {
+  border-radius: var(--rad-2xl) !important;
+}
+
+/* Surface Visual Styles */
+:root[data-surface="elevated"] .rounded-2xl.bg-white,
+:root[data-surface="elevated"] .rounded-xl.bg-white {
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  border-color: var(--border-subtle) !important;
+}
+:root[data-theme="dark"][data-surface="elevated"] .rounded-2xl.bg-white,
+:root[data-theme="dark"][data-surface="elevated"] .rounded-xl.bg-white {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-surface="flat"] .rounded-2xl.bg-white,
+:root[data-surface="flat"] .rounded-xl.bg-white {
+  box-shadow: none !important;
+  border-color: var(--border-subtle) !important;
+}
+
+:root[data-surface="crisp"] .rounded-2xl.bg-white,
+:root[data-surface="crisp"] .rounded-xl.bg-white {
+  border-width: 1.5px !important;
+}
+
+/* Interface Density */
+:root[data-density="compact"] .p-6 {
+  padding: 1.1rem;
+}
+:root[data-density="compact"] .p-5 {
+  padding: 0.95rem;
+}
+:root[data-density="compact"] .py-8 {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+:root[data-density="spacious"] .p-5 {
+  padding: 1.5rem;
+}
+:root[data-density="spacious"] .p-6 {
+  padding: 1.75rem;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--bg-panel);
+  color: var(--text-ink);
+  font-family: var(--font-ui);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+code,
+pre,
+kbd,
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision engineering grid backdrop for auth/onboarding & technical surfaces */
+.sys-grid-bg {
+  background-color: var(--bg-surface);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--brand-border) 55%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+/* Subtle live telemetry pulse */
+@keyframes sys-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+}
+
+.sys-live-dot {
+  animation: sys-pulse 2.4s ease-in-out infinite;
+}
+
+/* UI Craft: Crisp spring-like entrance & tactile press feedback (Emil Kowalski / Rauno Freiberg) */
+@keyframes ui-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ui-toast-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ui-pop {
+  animation: ui-pop 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ui-toast-in {
+  animation: ui-toast-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Tactile physical depression on clickable buttons */
+button:not(:disabled):active {
+  transform: scale(0.985);
+}
+
+/* Natural ClearType rendering on Windows — avoids thin/deformed small text */
+body {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sys-live-dot,
+  .ui-pop,
+  .ui-toast-in {
+    animation: none !important;
+  }
+  button:not(:disabled):active {
+    transform: none !important;
+  }
+}
+
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* Dynamic theme token overrides so every screen reacts live to color & light/dark settings */
+.bg-white {
+  background-color: var(--bg-panel) !important;
+}
+.bg-white\/80,
+.bg-white\/70 {
+  background-color: var(--bg-panel) !important;
+}
+.hover\:bg-white:hover,
+.hover\:bg-white\/60:hover {
+  background-color: var(--bg-panel) !important;
+}
+.bg-\[\#F7F9F1\],
+.bg-\[\#F7F9F1\]\/80,
+.bg-\[\#F7F9F1\]\/70,
+.bg-\[\#F7F9F1\]\/60 {
+  background-color: var(--bg-surface) !important;
+}
+.hover\:bg-\[\#F7F9F1\]\/60:hover {
+  background-color: var(--bg-surface) !important;
+}
+.kanban-lane {
+  background-color: #F2F5EC;
+  border-color: var(--border-subtle);
+}
+:root[data-theme="dark"] .kanban-lane {
+  background-color: #101412;
+  border-color: var(--border-subtle);
+}
+.bg-\[\#4EA427\] {
+  background-color: var(--brand-primary) !important;
+}
+.hover\:bg-\[\#4EA427\]:hover {
+  background-color: var(--brand-primary) !important;
+}
+.bg-\[\#348315\] {
+  background-color: var(--brand-dark) !important;
+}
+.hover\:bg-\[\#348315\]:hover {
+  background-color: var(--brand-dark) !important;
+}
+.bg-\[\#D8E987\] {
+  background-color: var(--brand-soft) !important;
+}
+.bg-\[\#D8E987\]\/60,
+.bg-\[\#D8E987\]\/55,
+.bg-\[\#D8E987\]\/50,
+.bg-\[\#D8E987\]\/45,
+.bg-\[\#D8E987\]\/40,
+.bg-\[\#D8E987\]\/35,
+.bg-\[\#D8E987\]\/25 {
+  background-color: color-mix(in srgb, var(--brand-soft) 45%, transparent) !important;
+}
+.hover\:bg-\[\#D8E987\]:hover,
+.hover\:bg-\[\#CBE06D\]:hover {
+  background-color: var(--brand-soft) !important;
+}
+.hover\:bg-\[\#D8E987\]\/60:hover,
+.hover\:bg-\[\#D8E987\]\/50:hover,
+.hover\:bg-\[\#D8E987\]\/40:hover,
+.hover\:bg-\[\#D8E987\]\/35:hover,
+.hover\:bg-\[\#D8E987\]\/25:hover {
+  background-color: color-mix(in srgb, var(--brand-soft) 45%, transparent) !important;
+}
+.hover\:bg-\[\#F7F9F1\]:hover {
+  background-color: var(--bg-surface) !important;
+}
+
+.text-\[\#1F291A\] {
+  color: var(--text-ink) !important;
+}
+.text-\[\#34402D\],
+.text-\[\#4A5544\] {
+  color: var(--text-body) !important;
+}
+.text-\[\#56634E\],
+.text-\[\#5A6754\],
+.text-\[\#7A8772\],
+.text-\[\#7A8873\],
+.text-\[\#8A9783\] {
+  color: var(--text-muted) !important;
+}
+:root[data-theme="dark"] .text-red-700 {
+  color: #F87171 !important;
+}
+:root[data-theme="dark"] .text-amber-700,
+:root[data-theme="dark"] .text-amber-800 {
+  color: #FBBF24 !important;
+}
+:root[data-theme="dark"] .text-sky-700 {
+  color: #38BDF8 !important;
+}
+.text-\[\#348315\] {
+  color: var(--brand-dark) !important;
+}
+.text-\[\#4EA427\] {
+  color: var(--brand-primary) !important;
+}
+.hover\:text-\[\#1F291A\]:hover {
+  color: var(--text-ink) !important;
+}
+.hover\:text-\[\#348315\]:hover,
+.group:hover .group-hover\:text-\[\#348315\] {
+  color: var(--brand-dark) !important;
+}
+
+:root[data-theme="dark"] .text-\[\#348315\],
+:root[data-theme="dark"] .hover\:text-\[\#348315\]:hover,
+:root[data-theme="dark"] .group:hover .group-hover\:text-\[\#348315\] {
+  color: var(--brand-primary) !important;
+}
+:root[data-theme="dark"] .bg-\[\#D8E987\] {
+  background-color: color-mix(in srgb, var(--brand-primary) 24%, var(--bg-panel)) !important;
+  color: var(--text-ink) !important;
+}
+:root[data-theme="dark"] .bg-\[\#D8E987\] .text-\[\#348315\],
+:root[data-theme="dark"] .bg-\[\#D8E987\].text-\[\#348315\] {
+  color: #FFFFFF !important;
+}
+
+.border-\[\#BEC383\],
+.border-\[\#D7E0D1\] {
+  border-color: var(--brand-border) !important;
+}
+.border-\[\#E2E7CE\],
+.border-\[\#E2E7CE\]\/80,
+.border-\[\#E2E7CE\]\/70,
+.border-\[\#E2E7CE\]\/60,
+.divide-\[\#E2E7CE\] > :not(:last-child),
+.divide-\[\#E2E7CE\]\/70 > :not(:last-child) {
+  border-color: var(--border-subtle) !important;
+}
+.before\:bg-\[\#D7E0D1\]::before {
+  background-color: var(--border-subtle) !important;
+}
+.ring-\[\#F7F9F1\] {
+  --tw-ring-color: var(--bg-surface) !important;
+}
+.border-\[\#4EA427\],
+.border-\[\#4EA427\]\/40,
+.hover\:border-\[\#4EA427\]:hover,
+.focus\:border-\[\#4EA427\]:focus,
+.group:hover .group-hover\:border-\[\#4EA427\] {
+  border-color: var(--brand-primary) !important;
+}
+.accent-\[\#348315\] {
+  accent-color: var(--brand-dark) !important;
+}
+.accent-\[\#4EA427\] {
+  accent-color: var(--brand-primary) !important;
+}
+.border-\[\#348315\] {
+  border-color: var(--brand-dark) !important;
+}
+.ring-\[\#D8E987\] {
+  --tw-ring-color: var(--brand-soft) !important;
+}
+
+/* Keep icons on clean bright neutral tiles in dark mode too so dark logos (GitHub) remain crisp */
+:root[data-theme="dark"] .icon-tile {
+  background-color: #F4F7F5 !important;
+  border-color: #2A363E !important;
+}
+
+/* Keep sticky notes behind workflow nodes and edges even when selected */
+.react-flow__node-stickyNote {
+  z-index: -1 !important;
+}
+.react-flow__edges {
+  z-index: 1 !important;
+}
+.react-flow__node-opsNode {
+  z-index: 5 !important;
+}
+.react-flow__node-opsNode.selected {
+  z-index: 10 !important;
+}
+
+/* Crisp open-source focus ring (zero neon glow) */
+input:focus,
+textarea:focus {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-primary) 20%, transparent);
+}
+
+/* Flush dark botanical rail */
+.shell-sidebar-bg {
+  background-color: var(--bg-shell);
+}
+
+/* Crisp blueprint dot canvas */
+.react-flow__background {
+  background-color: var(--bg-surface);
+}
+
+.react-flow__selection,
+.react-flow__nodesselection-rect {
+  background: color-mix(in srgb, var(--brand-primary) 15%, transparent) !important;
+  border: 1.5px dashed var(--brand-primary) !important;
+  border-radius: 6px;
+}
+
+.canvas-select-mode .react-flow__pane {
+  cursor: default !important;
+}
+
+.canvas-pan-mode .react-flow__pane {
+  cursor: grab !important;
+}
+
+.canvas-pan-mode .react-flow__pane:active {
+  cursor: grabbing !important;
+}
+
+.react-flow__controls {
+  background: var(--bg-panel);
+  border: 1px solid var(--brand-border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.react-flow__controls-button {
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-subtle);
+  fill: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.react-flow__controls-button:hover {
+  background: color-mix(in srgb, var(--brand-soft) 50%, var(--bg-panel));
+}
+
+.react-flow__minimap {
+  background: var(--bg-panel);
+  border: 1px solid var(--brand-border);
+  border-radius: 0.5rem;
+}
+
+.react-flow__edge-path {
+  stroke: var(--brand-border);
+  stroke-width: 2;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--brand-primary);
+  stroke-width: 2.5;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-primary);
+}

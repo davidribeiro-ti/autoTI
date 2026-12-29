@@ -1,0 +1,11 @@
+node_modules/
+frontend/dist/
+backend/data/
+opsflow-data/
+*.sqlite
+*.db
+*.db-wal
+*.db-shm
+.master.key
+.env
+.env.local

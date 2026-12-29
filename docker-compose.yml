@@ -1,0 +1,13 @@
+services:
+  opsflow:
+    build: .
+    container_name: opsflow
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - TZ=America/Sao_Paulo
+      - OPSFLOW_DATA_DIR=/app/data
+    volumes:
+      - ./opsflow-data:/app/data
