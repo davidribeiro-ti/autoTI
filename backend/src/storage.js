@@ -174,7 +174,7 @@ export const EXAMPLE_CREDENTIALS = [
     name: 'GitHub Organização Infra',
     type: 'github',
     data: {
-      token: 'ghp_ExemploTokenGitHubInfra2026',
+      token: '<GITHUB_TOKEN>',
       repo: 'empresa/infra-automacao',
     },
   },
